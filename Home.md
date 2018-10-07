@@ -14,3 +14,25 @@ docker commit fboss_build_phase2 fboss/tmp2
 # Run tests
 docker rm fboss_build_phase3; docker run --name fboss_build_phase3 -v `pwd`:/tmp/code fboss/tmp /bin/sh -c "cd /tmp/code/build && make test"
 ```
+
+
+# Random install commands
+
+```
+# You probably want these commands:
+# build/qsfp_service
+# build/wedge_agent
+# build/wedge_qsfp_util
+scp 77.80.231.36:/home/dhtech/fboss/build/wedge_agent /tmp/; sudo mv /tmp/wedge_agent /usr/local/bin/wedge_agent
+scp 77.80.231.36:/home/dhtech/fboss/external/OpenNSL/bin/wedge/libopennsl.so.1 /tmp/; sudo mv /tmp/libopennsl.so.1 /usr/local/lib/libopennsl.so.1
+scp 77.80.231.36:/home/dhtech/fboss/external/OpenNSL/bin/wedge/config.wedge40 /tmp/; sudo mv /tmp/config.wedge40 /etc/config.wedge40
+```
+
+# Running the shizzle
+
+```
+sudo /usr/local/bin/qsfp_service -alsologtostderr -v=2000 -vmodule='EventBase=0,AsyncSocket=0,CP2112=0' -mode=wedge  --logging=.=DBG3
+
+# Using OpenNSL 3.5
+sudo OPENNSL_CONFIG_FILE=/etc/config.wedge40 /usr/local/bin/wedge_agent -mode=wedge -mgmt_if=ma1 -config=/etc/wedge.json --alsologtostderr -v=1000 -vmodule=EventBase=0,AsyncSocket=0 --logging=.=DBG3
+```
