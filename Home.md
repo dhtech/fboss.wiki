@@ -1,5 +1,24 @@
 Welcome to dhtech's fboss wiki!
 
+This is what we have:
+```
+Platform configuration file "/etc/config.wedge40" is used
+Platform Boot flags: 0x0
+DMA pool size: 16777216
+PCI unit 0: Dev 0xb850, Rev 0x03, Chip BCM56850_A2, Driver BCM56850_A0
+
+Initializing platform
+SOC unit 0 attached to PCI device BCM56850_A2
+Boot flags: Cold boot
+rc: unit 0 device BCM56850_A2
+open /dev/linux-bcm-knet: : No such file or directory
+rc: MMU initialized
+I1007 18:16:29.466514  5539 Main.cpp:240] [Exit] Signal received
+rc: L2 Table shadowing enabled
+rc: Port modes initialized
+Common SDK init completed
+```
+
 # How to build
 
 ```
