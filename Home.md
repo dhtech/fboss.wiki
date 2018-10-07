@@ -6,7 +6,7 @@ Welcome to dhtech's fboss wiki!
 docker rm fboss_build fboss_build_phase2 fboss_build_phase3 || true   # clean up from any old runs
 
 # Setup dependencies
-docker run --name fboss_build -v `pwd`:/tmp/code opennetworklinux/builder9:1.0 /bin/sh -c "g++ --version ; cd /tmp/code && bash getdeps.sh"
+docker run --name fboss_build -v `pwd`:/tmp/code opennetworklinux/builder9:1.2 /bin/sh -c "g++ --version ; cd /tmp/code && bash getdeps.sh"
 docker commit fboss_build fboss/tmp
 
 # Build FBOSS
