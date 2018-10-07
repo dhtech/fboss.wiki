@@ -13,7 +13,6 @@ Boot flags: Cold boot
 rc: unit 0 device BCM56850_A2
 open /dev/linux-bcm-knet: : No such file or directory
 rc: MMU initialized
-I1007 18:16:29.466514  5539 Main.cpp:240] [Exit] Signal received
 rc: L2 Table shadowing enabled
 rc: Port modes initialized
 Common SDK init completed
