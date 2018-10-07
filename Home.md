@@ -10,7 +10,7 @@ docker run --name fboss_build -v `pwd`:/tmp/code opennetworklinux/builder9:1.2 /
 docker commit fboss_build fboss/tmp
 
 # Build FBOSS
-docker run --name fboss_build_phase2 -v `pwd`:/tmp/code fboss/tmp /bin/sh -c "cd /tmp/code && mkdir build && cd build && cmake .. && make -j`grep -c processor /proc/cpuinfo`"
+docker run --name fboss_build_phase2 -v `pwd`:/tmp/code fboss/tmp /bin/sh -c "cd /tmp/code && mkdir -p build && cd build && cmake .. && make -j`grep -c processor /proc/cpuinfo`"
 docker commit fboss_build_phase2 fboss/tmp2
 
 # Run tests
